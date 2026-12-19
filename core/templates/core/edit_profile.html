@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block title %}Edit profile · Hubbub{% endblock %}
+{% block content %}
+<h1>Edit profile</h1>
+<form class="stack" method="post">
+  {% csrf_token %}
+  <label for="{{ form.bio.id_for_label }}">Bio</label>
+  {{ form.bio }}
+  <span class="count" data-for="id_bio">160</span>
+  <label for="{{ form.location.id_for_label }}">Location</label>
+  {{ form.location }}
+  <div class="row"><button class="btn">Save changes</button></div>
+</form>
+{% endblock %}

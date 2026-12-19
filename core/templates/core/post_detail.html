@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+{% block title %}Post by {{ post.author.username }} · Hubbub{% endblock %}
+{% block content %}
+<p class="back"><a href="javascript:history.back()">Back</a></p>
+{% include 'core/_post.html' %}
+
+<form class="reply" method="post" action="{% url 'add_comment' post.pk %}">
+  {% csrf_token %}
+  {{ form.content }}
+  <button class="btn">Reply</button>
+</form>
+
+<h2 class="sub">{{ comments|length }} repl{{ comments|length|pluralize:"y,ies" }}</h2>
+{% for c in comments %}
+<div class="comment">
+  <a class="avatar sm" data-name="{{ c.author.username }}" href="{% url 'profile' c.author.username %}" tabindex="-1" aria-hidden="true"></a>
+  <div>
+    <header>
+      <a class="name" href="{% url 'profile' c.author.username %}">{{ c.author.username }}</a>
+      <span class="when">{{ c.created_at|timesince }} ago</span>
+    </header>
+    <p class="text">{{ c.content }}</p>
+    {% if c.author_id == user.id %}
+    <form method="post" action="{% url 'delete_comment' c.pk %}" data-confirm="Delete this reply?">
+      {% csrf_token %}<button class="act danger">Delete</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% empty %}
+<div class="empty"><p>No replies yet. Start the conversation.</p></div>
+{% endfor %}
+{% endblock %}

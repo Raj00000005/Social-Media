@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block title %}Find people · Hubbub{% endblock %}
+{% block content %}
+<h1>Find people</h1>
+<form class="search" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by username">
+  <button class="btn">Search</button>
+</form>
+{% for u in page %}
+<div class="person">
+  <a class="avatar" data-name="{{ u.username }}" href="{% url 'profile' u.username %}" tabindex="-1" aria-hidden="true"></a>
+  <div class="grow">
+    <a class="name" href="{% url 'profile' u.username %}">{{ u.username }}</a>
+    <p class="muted">{{ u.profile.bio|default:"No bio yet." }}</p>
+  </div>
+  {% if u.pk in followed %}
+    <button class="btn ghost on" data-follow="{% url 'toggle_follow' u.username %}" aria-pressed="true">Following</button>
+  {% else %}
+    <button class="btn" data-follow="{% url 'toggle_follow' u.username %}" aria-pressed="false">Follow</button>
+  {% endif %}
+</div>
+{% empty %}
+<div class="empty"><p>{% if q %}No one matches “{{ q }}”.{% else %}No other users yet. Invite a friend to sign up.{% endif %}</p></div>
+{% endfor %}
+{% include 'core/_pager.html' %}
+{% endblock %}

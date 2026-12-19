@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ profile_user.username }} · Hubbub{% endblock %}
+{% block content %}
+<section class="card-head">
+  <span class="avatar xl" data-name="{{ profile_user.username }}" aria-hidden="true"></span>
+  <div class="grow">
+    <h1>{{ profile_user.username }}</h1>
+    {% if profile_user.profile.location %}<p class="muted">{{ profile_user.profile.location }}</p>{% endif %}
+    <p class="bio">{{ profile_user.profile.bio|default:"No bio yet." }}</p>
+    <p class="stats">
+      <span><b>{{ post_total }}</b> post{{ post_total|pluralize }}</span>
+      <span><b data-followers-count>{{ followers }}</b> follower{{ followers|pluralize }}</span>
+      <span><b>{{ following }}</b> following</span>
+    </p>
+  </div>
+  {% if profile_user == user %}
+    <a class="btn ghost" href="{% url 'edit_profile' %}">Edit profile</a>
+  {% else %}
+    <button class="btn {% if is_following %}ghost on{% endif %}" data-follow="{% url 'toggle_follow' profile_user.username %}"
+            aria-pressed="{{ is_following|yesno:'true,false' }}">{% if is_following %}Following{% else %}Follow{% endif %}</button>
+  {% endif %}
+</section>
+
+{% for post in page %}
+  {% include 'core/_post.html' %}
+{% empty %}
+  <div class="empty"><p>{% if profile_user == user %}You haven't posted yet.{% else %}{{ profile_user.username }} hasn't posted yet.{% endif %}</p></div>
+{% endfor %}
+{% include 'core/_pager.html' %}
+{% endblock %}

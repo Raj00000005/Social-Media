@@ -1,0 +1,7 @@
+{% if page.has_other_pages %}
+<nav class="pager">
+  {% if page.has_previous %}<a href="?{% if scope %}scope={{ scope }}&{% endif %}{% if q %}q={{ q }}&{% endif %}page={{ page.previous_page_number }}">Newer</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?{% if scope %}scope={{ scope }}&{% endif %}{% if q %}q={{ q }}&{% endif %}page={{ page.next_page_number }}">Older</a>{% endif %}
+</nav>
+{% endif %}

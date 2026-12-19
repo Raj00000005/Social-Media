@@ -1,0 +1,23 @@
+<article class="post" id="post-{{ post.pk }}">
+  <a class="avatar" data-name="{{ post.author.username }}" href="{% url 'profile' post.author.username %}" aria-hidden="true" tabindex="-1"></a>
+  <div class="post-body">
+    <header>
+      <a class="name" href="{% url 'profile' post.author.username %}">{{ post.author.username }}</a>
+      <a class="when" href="{% url 'post_detail' post.pk %}">{{ post.created_at|timesince }} ago</a>
+    </header>
+    <p class="text">{{ post.content|linebreaksbr }}</p>
+    <footer>
+      <button class="act like {% if post.liked %}on{% endif %}" data-like="{% url 'toggle_like' post.pk %}"
+              aria-pressed="{{ post.liked|yesno:'true,false' }}">
+        <span class="label">{% if post.liked %}Liked{% else %}Like{% endif %}</span>
+        <span class="n">{{ post.like_count }}</span>
+      </button>
+      <a class="act" href="{% url 'post_detail' post.pk %}">Reply <span class="n">{{ post.comment_count }}</span></a>
+      {% if post.author_id == user.id %}
+      <form method="post" action="{% url 'delete_post' post.pk %}" data-confirm="Delete this post?">
+        {% csrf_token %}<button class="act danger">Delete</button>
+      </form>
+      {% endif %}
+    </footer>
+  </div>
+</article>

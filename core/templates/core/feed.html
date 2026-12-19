@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% block title %}Home · Hubbub{% endblock %}
+{% block content %}
+<h1>Home</h1>
+<form class="composer" method="post" action="{% url 'create_post' %}">
+  {% csrf_token %}
+  {{ form.content }}
+  <div class="row">
+    <span class="count" data-for="id_content">280</span>
+    <button class="btn">Post</button>
+  </div>
+</form>
+
+<div class="tabs" role="tablist">
+  <a href="?scope=following" {% if scope == 'following' %}aria-current="page"{% endif %}>Following</a>
+  <a href="?scope=everyone" {% if scope == 'everyone' %}aria-current="page"{% endif %}>Everyone</a>
+</div>
+
+{% for post in page %}
+  {% include 'core/_post.html' %}
+{% empty %}
+  <div class="empty">
+    {% if scope == 'following' %}
+      <p>Your feed is empty. Posts from people you follow appear here.</p>
+      <a class="btn" href="{% url 'people' %}">Find people to follow</a>
+    {% else %}
+      <p>No posts yet. Be the first to write one.</p>
+    {% endif %}
+  </div>
+{% endfor %}
+{% include 'core/_pager.html' %}
+{% endblock %}
